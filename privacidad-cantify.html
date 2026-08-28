@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Privacidad de Cantify</title>
+<style>
+  :root {
+    --bg: #f6f4fb;
+    --surface: #ffffff;
+    --border: #e3ddf0;
+    --text: #1c1330;
+    --text-muted: #675d7d;
+    --accent: #b3169a;
+    --accent-soft: #fbeafa;
+    --wordmark-a: #d6169a;
+    --wordmark-b: #00b3b3;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #140727;
+      --surface: #201139;
+      --border: #3a2a54;
+      --text: #eee0ff;
+      --text-muted: #b5a4cd;
+      --accent: #ff7cf5;
+      --accent-soft: rgba(255,124,245,0.12);
+      --wordmark-a: #ff7cf5;
+      --wordmark-b: #00fbfb;
+    }
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .page {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 5rem;
+  }
+  .wordmark {
+    font-weight: 800;
+    font-size: 0.95rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    background: linear-gradient(135deg, var(--wordmark-a), var(--wordmark-b));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    margin: 0 0 0.75rem;
+  }
+  h1 {
+    font-size: clamp(1.6rem, 4vw, 2.1rem);
+    line-height: 1.25;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.4rem;
+    text-wrap: balance;
+  }
+  .updated {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0 0 2.5rem;
+  }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 2rem clamp(1.25rem, 4vw, 2.5rem);
+  }
+  h2 {
+    font-size: 1.05rem;
+    letter-spacing: 0.02em;
+    color: var(--accent);
+    margin: 2.2rem 0 0.75rem;
+  }
+  h2:first-child { margin-top: 0; }
+  p { margin: 0 0 1rem; color: var(--text); }
+  p.muted { color: var(--text-muted); font-size: 0.92rem; }
+  a { color: var(--accent); text-decoration: none; border-bottom: 1px solid currentColor; }
+  a:hover { opacity: 0.8; }
+  ul { margin: 0 0 1rem; padding-left: 1.3rem; }
+  li { margin-bottom: 0.5rem; }
+  .callout {
+    background: var(--accent-soft);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 0.9rem 1.1rem;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    margin-top: 2.5rem;
+  }
+  .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-weight: 600;
+  }
+  footer {
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.82rem;
+    margin-top: 2rem;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="wordmark">Cantify</p>
+  <h1>Política de Privacidad</h1>
+  <p class="updated">Última actualización: 28 de agosto de 2026</p>
+
+  <div class="card">
+    <h2>Qué es esta app</h2>
+    <p>Cantify es una app para armar noches de karaoke entre amigos: alguien crea una sala, comparte el código con los demás, y cada persona agrega canciones de YouTube a una cola compartida para cantar por turnos. Es un proyecto personal, desarrollado y publicado de forma independiente. Esta página explica qué información se recolecta al usar la app y con qué fin.</p>
+
+    <h2>Datos que la app no recolecta</h2>
+    <p>Cantify no tiene sistema de cuentas ni inicio de sesión: no pide email, teléfono, ni ningún otro dato que identifique a la persona. La app no muestra publicidad ni usa herramientas de analítica o rastreo de ningún tipo.</p>
+
+    <h2>Nombre y sala</h2>
+    <p>Al crear o entrar a una sala se pide un nombre (de anfitrión o "nombre artístico") y el nombre de la sala, y opcionalmente una contraseña para restringir el acceso a esa sala. La contraseña se guarda cifrada de forma irreversible (hasheada), nunca en texto plano. Estos datos quedan en la base de datos de la sala mientras dura la sesión de karaoke.</p>
+
+    <h2>Cola de canciones</h2>
+    <p>Cada canción que se agrega a la cola guarda el nombre de quien la pidió y los datos del video de YouTube elegido (título, artista e identificador del video). Esta información es visible para todos los participantes de esa sala mientras está activa, y se usa únicamente para ordenar quién canta qué.</p>
+
+    <h2>Cuánto tiempo se guardan los datos</h2>
+    <p>Los datos de una sala (nombres, cola de canciones, contraseña) se eliminan cuando el anfitrión la cierra, o automáticamente si queda inactiva por un rato. No se conserva un historial de salas ni de canciones entre sesiones distintas.</p>
+
+    <h2>En el dispositivo</h2>
+    <p>La app guarda en el propio teléfono a qué sala estás conectado y con qué nombre, para que si cerrás y reabrís la app sigas donde estabas. Este dato queda únicamente en el dispositivo, nunca se comparte con nadie más, y se elimina si desinstalás la app.</p>
+
+    <h2>Búsqueda y reproducción de YouTube</h2>
+    <p>La búsqueda de canciones consulta la API de YouTube a través de un servicio propio de la app; no se registra qué buscó cada persona en particular. Durante la reproducción, Cantify muestra el video embebido directamente desde los servidores de YouTube/Google, lo cual está sujeto a los términos y la política de privacidad propios de Google:</p>
+    <p><a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a></p>
+
+    <h2>Publicidad</h2>
+    <p>Cantify no muestra anuncios ni usa ningún servicio de publicidad.</p>
+
+    <h2>Menores de edad</h2>
+    <p>Cantify no está dirigida a niños menores de 13 años y no recolecta a sabiendas información de menores de edad.</p>
+
+    <h2>Cambios a esta política</h2>
+    <p>Esta política puede actualizarse si cambia el funcionamiento de la app, por ejemplo al agregar nuevas funciones. La fecha de la última actualización figura arriba de esta página.</p>
+
+    <h2>Contacto</h2>
+    <p>Para consultas sobre esta política de privacidad, escribir a:</p>
+    <p class="contact">✉️ martinrodriguez131@gmail.com</p>
+  </div>
+
+  <div class="callout">
+    Este texto es una política de privacidad básica, pensada para una app personal desarrollada por una sola persona. No sustituye asesoría legal profesional.
+  </div>
+
+  <footer>Cantify — karaoke entre amigos</footer>
+</div>
+</body>
+</html>
