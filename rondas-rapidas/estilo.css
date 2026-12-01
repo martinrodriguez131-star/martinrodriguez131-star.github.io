@@ -1,0 +1,147 @@
+/* Rondas Rápidas — estilo "Mesa de fieltro" para el sitio */
+@font-face { font-family: "Bowlby One"; src: url("fuentes/bowlby_one.ttf") format("truetype"); font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fuentes/work_sans_medium.ttf") format("truetype"); font-weight: 500; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fuentes/work_sans_semibold.ttf") format("truetype"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Work Sans"; src: url("fuentes/work_sans_bold.ttf") format("truetype"); font-weight: 700; font-display: swap; }
+
+:root {
+  --felt-center: #1f7d5a;
+  --felt-edge: #145a41;
+  --wood: #6b3f22;
+  --gold: #ffd36b;
+  --gold-shadow: #0d3d2b;
+  --red: #c9302c;
+  --red-shadow: #7d1b18;
+  --card: #fffdf7;
+  --ink: #1d2a22;
+  --tile: #f2d7a1;
+  --tile-text: #3a2614;
+  --tile-shadow: #a47a43;
+  --soft: #bfe3d1;
+  --softer: #d9efe4;
+  --panel: rgba(0, 0, 0, .22);
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--wood); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Work Sans", system-ui, sans-serif;
+  font-weight: 500;
+  font-size: 17px;
+  line-height: 1.6;
+  color: var(--softer);
+  background: radial-gradient(ellipse at 50% 30%, var(--felt-center) 0%, var(--felt-edge) 80%);
+  border: 10px solid var(--wood);
+  box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .25);
+}
+
+.wrap { max-width: 860px; margin: 0 auto; padding: 40px 22px 56px; }
+
+a { color: var(--gold); font-weight: 600; }
+a:hover { text-decoration-thickness: 2px; }
+
+h1, h2, .display {
+  font-family: "Bowlby One", "Work Sans", sans-serif;
+  font-weight: 400;
+  color: var(--gold);
+  text-shadow: 0 3px 0 var(--gold-shadow);
+  line-height: 1.15;
+  letter-spacing: .5px;
+}
+h1 { font-size: clamp(36px, 7vw, 56px); margin: 0; }
+h2 { font-size: 26px; margin: 44px 0 14px; }
+h3 { font-size: 19px; font-weight: 700; color: #fff; margin: 26px 0 6px; }
+
+p, li { color: var(--softer); }
+code { overflow-wrap: anywhere; }
+strong { color: #fff; font-weight: 700; }
+
+/* ---------- Encabezado ---------- */
+.hero { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.hero img { width: 120px; height: 120px; border-radius: 26px; box-shadow: 0 6px 0 rgba(0, 0, 0, .3); }
+.hero .tag { font-size: 20px; font-weight: 600; color: var(--soft); margin: 6px 0 0; }
+
+.lead { font-size: 19px; margin-top: 28px; }
+
+/* ---------- Botones ---------- */
+.btn {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 14px 26px;
+  border-radius: 14px;
+  background: var(--red);
+  box-shadow: 0 6px 0 var(--red-shadow);
+  color: #fff;
+  font-family: "Bowlby One", sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  text-decoration: none;
+  letter-spacing: .5px;
+}
+.btn.soon { background: transparent; box-shadow: none; border: 2px solid var(--gold); color: var(--gold); }
+
+/* ---------- Naipes de los juegos ---------- */
+.games { display: grid; grid-template-columns: repeat(2, 1fr); gap: 22px; margin-top: 8px; }
+.naipe {
+  position: relative;
+  background: var(--card);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 44px 18px 20px;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, .25);
+}
+.naipe:nth-child(1) { transform: rotate(-1.5deg); }
+.naipe:nth-child(2) { transform: rotate(1deg); }
+.naipe:nth-child(3) { transform: rotate(-.5deg); }
+.naipe:nth-child(4) { transform: rotate(1.5deg); }
+.naipe .idx { position: absolute; top: 10px; left: 14px; font-family: "Bowlby One", sans-serif; font-size: 20px; line-height: 1; text-align: center; }
+.naipe .idx span { display: block; font-size: 18px; }
+.naipe.rojo .idx { color: var(--red); }
+.naipe h3 { color: var(--ink); margin: 0 0 6px; font-size: 20px; }
+.naipe p { color: #3c4a41; margin: 0; font-size: 15.5px; line-height: 1.5; }
+.naipe strong { color: var(--red); }
+
+/* ---------- Fichas de madera ---------- */
+.fichas { display: flex; gap: 8px; margin: 18px 0 0; flex-wrap: wrap; }
+.ficha {
+  width: 42px; height: 42px;
+  display: grid; place-items: center;
+  border-radius: 8px;
+  background: var(--tile);
+  color: var(--tile-text);
+  box-shadow: 0 4px 0 var(--tile-shadow), 0 7px 10px rgba(0, 0, 0, .25);
+  font-family: "Bowlby One", sans-serif;
+  font-size: 21px;
+}
+.ficha:nth-child(odd) { transform: rotate(-3deg); }
+.ficha:nth-child(even) { transform: rotate(2deg); }
+
+/* ---------- Paneles y listas ---------- */
+.panel { background: var(--panel); border-radius: 16px; padding: 6px 24px 18px; margin-top: 18px; }
+ul.check { list-style: none; padding: 0; margin: 10px 0 0; }
+ul.check li { padding-left: 30px; position: relative; margin: 8px 0; }
+ul.check li::before { content: "♦"; position: absolute; left: 4px; color: var(--gold); }
+
+/* ---------- Texto legal ---------- */
+.legal { background: var(--card); color: var(--ink); border-radius: 14px; padding: 8px 28px 26px; margin-top: 26px; box-shadow: 0 6px 0 rgba(0, 0, 0, .25); }
+.legal h2 { color: var(--red); text-shadow: none; font-size: 22px; margin-top: 30px; }
+.legal h3 { color: var(--ink); }
+.legal p, .legal li { color: #2d3a31; }
+.legal strong { color: var(--ink); }
+.legal a { color: #a1231f; }
+.legal .fecha { color: #5d6b62; font-size: 15px; margin-top: 22px; }
+
+/* ---------- Pie ---------- */
+footer { margin-top: 48px; padding-top: 18px; border-top: 2px dashed rgba(255, 255, 255, .25); font-size: 15px; color: var(--soft); }
+footer a { margin-right: 18px; }
+
+@media (max-width: 520px) {
+  .games { grid-template-columns: 1fr; }
+  body { border-width: 6px; font-size: 16px; }
+  .hero img { width: 92px; height: 92px; border-radius: 20px; }
+  .legal { padding: 4px 18px 20px; }
+}
